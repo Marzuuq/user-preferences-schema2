@@ -1,161 +1,161 @@
-# **Product Review System - MongoDB Schema**
+  # **Product Review System - MongoDB Schema**
 
-## **Overview**
+  ## **Overview**
 
-You're helping build the backend of a product review platform. In this assignment, your task is to design a Mongoose schema to represent products, the reviews they receive, and related data validations.
+  You're helping build the backend of a product review platform. In this assignment, your task is to design a Mongoose schema to represent products, the reviews they receive, and related data validations.
 
-> You'll write the schema in a `schema.js` file inside the boilerplate project.
+  > You'll write the schema in a `schema.js` file inside the boilerplate project.
 
-## **Schema Requirements**
+  ## **Schema Requirements**
 
-### **General Guidelines**
+  ### **General Guidelines**
 
-- Use proper data types and Mongoose validators
-- Ensure fields like `category` use enums
-- Use embedded or referenced documents where appropriate
-- Apply constraints like `required`, `default`, `min`, `max`, or `enum` where it makes sense
+  - Use proper data types and Mongoose validators
+  - Ensure fields like `category` use enums
+  - Use embedded or referenced documents where appropriate
+  - Apply constraints like `required`, `default`, `min`, `max`, or `enum` where it makes sense
 
-### **Schema Fields**
+  ### **Schema Fields**
 
-#### **Product Schema**
+  #### **Product Schema**
 
-- `name`
+  - `name`
 
-  - Type: String
-  - Required: true
-  - Purpose: Product’s display name
+    - Type: String
+    - Required: true
+    - Purpose: Product’s display name
 
-- `category`
+  - `category`
 
-  - Type: String
-  - Required: true
-  - Enum: \['electronics', 'fashion', 'home', 'books']
-  - Purpose: Product classification
+    - Type: String
+    - Required: true
+    - Enum: \['electronics', 'fashion', 'home', 'books']
+    - Purpose: Product classification
 
-- `price`
+  - `price`
 
-  - Type: Number
-  - Required: true
-  - Minimum: 1
-  - Purpose: Price of the product in INR
+    - Type: Number
+    - Required: true
+    - Minimum: 1
+    - Purpose: Price of the product in INR
 
-- `inStock`
+  - `inStock`
 
-  - Type: Boolean
-  - Default: true
-  - Purpose: Availability of the product
+    - Type: Boolean
+    - Default: true
+    - Purpose: Availability of the product
 
-- `releaseDate`
+  - `releaseDate`
 
-  - Type: Date
-  - Optional
-  - Purpose: Launch date of the product
+    - Type: Date
+    - Optional
+    - Purpose: Launch date of the product
 
-- `reviews`
+  - `reviews`
 
-  - Type: Array of ObjectIds
-  - Ref: 'Review'
-  - Purpose: List of reviews received for this product
+    - Type: Array of ObjectIds
+    - Ref: 'Review'
+    - Purpose: List of reviews received for this product
 
-#### **Review Schema**
+  #### **Review Schema**
 
-- `reviewerName`
+  - `reviewerName`
 
-  - Type: String
-  - Required: true
-  - Purpose: Name of the reviewer
+    - Type: String
+    - Required: true
+    - Purpose: Name of the reviewer
 
-- `rating`
+  - `rating`
 
-  - Type: Number
-  - Required: true
-  - Min: 1
-  - Max: 5
-  - Purpose: Rating score given to the product
+    - Type: Number
+    - Required: true
+    - Min: 1
+    - Max: 5
+    - Purpose: Rating score given to the product
 
-- `comment`
+  - `comment`
 
-  - Type: String
-  - Optional
-  - Purpose: Text feedback
+    - Type: String
+    - Optional
+    - Purpose: Text feedback
 
-- `createdAt`
+  - `createdAt`
 
-  - Type: Date
-  - Default: current date
-  - Purpose: Time of review submission
+    - Type: Date
+    - Default: current date
+    - Purpose: Time of review submission
 
-- `product`
+  - `product`
 
-  - Type: ObjectId
-  - Ref: 'Product'
-  - Required: true
-  - Purpose: The product being reviewed
+    - Type: ObjectId
+    - Ref: 'Product'
+    - Required: true
+    - Purpose: The product being reviewed
 
-## **Deliverable**
+  ## **Deliverable**
 
-- Write a MongoDB schema for the above review management system, ensuring all required fields, validations, enums, and data types are correctly implemented.
+  - Write a MongoDB schema for the above review management system, ensuring all required fields, validations, enums, and data types are correctly implemented.
 
-# **How to Fork and Set Up Your Repository**
+  # **How to Fork and Set Up Your Repository**
 
-## **1. Fork the Repository on StackBlitz**
+  ## **1. Fork the Repository on StackBlitz**
 
-- You will be provided with a **StackBlitz** link for the assignment.
-- Open the link in your browser and click on the **Fork** button in StackBlitz.
-  This will create a copy of the repository in your StackBlitz account.
+  - You will be provided with a **StackBlitz** link for the assignment.
+  - Open the link in your browser and click on the **Fork** button in StackBlitz.
+    This will create a copy of the repository in your StackBlitz account.
 
----
+  ---
 
-## **2. Clone the Repository to Your Personal GitHub**
+  ## **2. Clone the Repository to Your Personal GitHub**
 
-- After forking, you can download the project or push it directly to your personal GitHub repository:
+  - After forking, you can download the project or push it directly to your personal GitHub repository:
 
-  - **Option 1: Download and Push**
+    - **Option 1: Download and Push**
 
-    1. Download the repository files from StackBlitz.
-    2. Open your terminal/command prompt, navigate to the project folder, and run:
+      1. Download the repository files from StackBlitz.
+      2. Open your terminal/command prompt, navigate to the project folder, and run:
 
-       ```bash
-       git init
-       git remote add origin <your_github_repo_url>
-       ```
+        ```bash
+        git init
+        git remote add origin <your_github_repo_url>
+        ```
 
-       Replace `<your_github_repo_url>` with your personal GitHub repository URL.
+        Replace `<your_github_repo_url>` with your personal GitHub repository URL.
 
-    3. Commit and push the files to your GitHub repository:
+      3. Commit and push the files to your GitHub repository:
 
-       ```bash
-       git add .
-       git commit -m "Completed the assignment"
-       git push -u origin main
-       ```
+        ```bash
+        git add .
+        git commit -m "Completed the assignment"
+        git push -u origin main
+        ```
 
-  - **Option 2: Push Directly**
+    - **Option 2: Push Directly**
 
-    1. Use the **Push to GitHub** option in StackBlitz to directly connect and push the repository to your GitHub account.
+      1. Use the **Push to GitHub** option in StackBlitz to directly connect and push the repository to your GitHub account.
 
-## **Submission Instructions**
+  ## **Submission Instructions**
 
-- Submit your GitHub repo link
-- Submit the Google Drive video link (ensure access permissions are open to `kalvium.community`)
-- Include a short 1–2 line note summarizing your schema design
-- **All of the above details must be added to a PDF file and uploaded on the submission portal.**
+  - Submit your GitHub repo link
+  - Submit the Google Drive video link (ensure access permissions are open to `kalvium.community`)
+  - Include a short 1–2 line note summarizing your schema design
+  - **All of the above details must be added to a PDF file and uploaded on the submission portal.**
 
-### **PDF Submission Format**
+  ### **PDF Submission Format**
 
-Title your submission file as:
-`mongoose-practice#1-schema_<yourname>.pdf`
+  Title your submission file as:
+  `mongoose-practice#1-schema_<yourname>.pdf`
 
-Your PDF should include:
+  Your PDF should include:
 
-- GitHub repository link
-- Google Drive link to your video
-- A short note on the schema you wrote (1–2 lines)
+  - GitHub repository link
+  - Google Drive link to your video
+  - A short note on the schema you wrote (1–2 lines)
 
----
+  ---
 
-### **Example Submission Format**
+  ### **Example Submission Format**
 
-- GitHub: `https://github.com/<your_username>/product-review-schema`
-- Video: Google Drive link
-- Note: “I created schemas for products and reviews with appropriate validations and used referencing to connect reviews with their respective products.”
+  - GitHub: `https://github.com/<your_username>/product-review-schema`
+  - Video: Google Drive link
+  - Note: “I created schemas for products and reviews with appropriate validations and used referencing to connect reviews with their respective products.”
